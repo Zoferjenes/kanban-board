@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Task Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Ishals Task Board <span id="taskCount">0</span></h1>
+
+  <select id="priorityFilter">
+    <option value="all">All Priorities</option>
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+</header>
+
+<main>
+
+  <section class="column">
+    <h2>To Do</h2>
+    <button onclick="openModal('todo')">Add Task</button>
+    <ul id="todoList"></ul>
+  </section>
+
+  <section class="column">
+    <h2>In Progress</h2>
+    <button onclick="openModal('inprogress')">Add Task</button>
+    <ul id="inprogressList"></ul>
+  </section>
+
+  <section class="column">
+    <h2>Done</h2>
+    <button onclick="openModal('done')">Add Task</button>
+    <button onclick="clearDone()">Clear All</button>
+    <ul id="doneList"></ul>
+  </section>
+
+</main>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Create Task</h2>
+
+    <input id="taskTitle" placeholder="Title" />
+    <textarea id="taskDesc" placeholder="Description"></textarea>
+
+    <select id="taskPriority">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+
+    <input type="date" id="taskDate" />
+
+    <button onclick="saveTask()">Save</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="taskmanager.js"></script>
+</body>
+</html>
